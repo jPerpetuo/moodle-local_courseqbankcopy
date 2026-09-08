@@ -1,0 +1,27 @@
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Local dependencies and generated test output
+vendor/
+node_modules/
+coverage/
+.phpunit.result.cache
+behatdata/
+
+# Local configuration and environment files
+.env
+.env.*
+*.local
+
+# Local archives, database exports, and logs
+*.zip
+*.sql
+*.sql.gz
+*.dump
+*.bak
+*.log

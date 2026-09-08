@@ -1,26 +1,26 @@
 # Language packaging strategy
 
-## Decision for version 1.0.0
+## Current packaging model
 
-The repository and the university's internal deployment copy retain the
-Brazilian Portuguese language pack because it is required by the production
-environment and has already been validated in UTF-8.
+The repository retains the Brazilian Portuguese language pack for institutions
+that need a local translation. English remains the bundled source language for
+the public plugin package.
 
 The official Marketplace ZIP is generated with `git archive`. The repository's
 `.gitattributes` excludes `lang/pt_br` from that distributable package, leaving
-English as the bundled source language while preserving the institutional
-translation in version control.
+English as the bundled source language while preserving the translation in
+version control.
 
-## Marketplace follow-up
+## Marketplace translation
 
-After the plugin is approved in the Moodle Plugins directory, submit and
-maintain Brazilian Portuguese strings through AMOS, Moodle's translation
-platform. Once the AMOS language pack is available and deployed, reassess
-whether the repository copy of `lang/pt_br` is still needed.
+The plugin is published in the Moodle Marketplace. Brazilian Portuguese
+strings may be maintained through AMOS, Moodle's translation platform, when
+the translation is accepted into the official language pack.
 
-## Operational safeguard
+Until then, institutions may deploy the repository translation separately when
+their internal distribution process requires it. The Marketplace package is
+still usable without it because English is the supported source language.
 
-Do not replace the university's internal plugin directory with the
-Marketplace-only ZIP until the Brazilian Portuguese strings are available from
-AMOS. The internal backup at `E:\Moodle03dev\courseqbankcopy` remains the
-authoritative package for the current production rollout.
+The repository translation is excluded from the Marketplace ZIP intentionally;
+this keeps the public package aligned with Moodle's normal language-pack
+distribution model.

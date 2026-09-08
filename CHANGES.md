@@ -61,5 +61,5 @@ and the project uses semantic versioning for public releases.
 - Sites using third-party question types should include those types in local
   acceptance testing.
 
-[1.1.0]: https://github.com/jPerpetuo/local_courseqbankcopy/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/jPerpetuo/local_courseqbankcopy/releases/tag/v1.0.0
+[1.1.0]: https://github.com/jPerpetuo/moodle-local_courseqbankcopy/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/jPerpetuo/moodle-local_courseqbankcopy/releases/tag/v1.0.0

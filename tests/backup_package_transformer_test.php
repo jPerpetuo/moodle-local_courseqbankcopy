@@ -71,7 +71,7 @@ final class backup_package_transformer_test extends advanced_testcase {
 <?xml version="1.0" encoding="UTF-8"?>
 <activity id="99" moduleid="456" modulename="qbank">
   <qbank id="77">
-    <name>Banco de questões original</name>
+    <name>Original question bank</name>
     <type>standard</type>
   </qbank>
 </activity>
@@ -113,7 +113,7 @@ XML;
 <?xml version="1.0" encoding="UTF-8"?>
 <activity id="100" moduleid="789" modulename="quiz">
   <quiz id="88">
-    <name>Questionário original</name>
+    <name>Original quiz</name>
   </quiz>
 </activity>
 XML;

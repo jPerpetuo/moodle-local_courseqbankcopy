@@ -1,0 +1,254 @@
+TECHNICAL PROPOSAL
+INDEPENDENT QUESTION BANK COPIES DURING COURSE IMPORT
+
+Component: local_courseqbankcopy
+Target versions: Moodle 5.1.1 and Moodle 5.2.1
+Status: architecture implemented in an alpha version, still subject to the full acceptance matrix
+
+
+1. CONTEXT AND PROBLEM
+
+The institution keeps only current and previous-semester courses in its production Moodle. Older courses are moved to a repository and later removed from production.
+
+Following recent changes to Moodle's question bank, an import through Course > Course reuse > Import can reuse categories, questions, and entries from the source course. As a result, a quiz in the new semester can continue referencing the old course's bank.
+
+This behavior is incompatible with the institution's archival policy: when the old course is removed, the new course must retain its own categories, questions, versions, files, and references.
+
+
+2. OBJECTIVE
+
+Keep Moodle's native import flow and provide two modes:
+
+- Copy question banks to this course: the default mode, mandatory for regular teachers.
+- Reuse existing question banks: available only to authorised roles and when enabled by an administrator.
+
+In copy mode, deleting the source course must not affect quizzes or the destination course's question bank.
+
+
+3. ARCHITECTURE CONSTRAINT
+
+The solution must live entirely in `public/local/courseqbankcopy`. No file in
+`public/backup`, `mod/quiz`, `mod/qbank`, or another Moodle component may be
+edited.
+
+Local plugins can customize Moodle through callbacks, hooks, events, and public
+APIs. They cannot arbitrarily replace a core class or method that has already
+been loaded. Because Moodle 5.1 and 5.2 do not provide an interruptible hook at
+the exact decision point between mapping and creating questions, the solution
+acts immediately before and after restore.
+
+
+4. PROPOSED SOLUTION
+
+Summary flow:
+
+Native import
+  -> temporary backup
+  -> synchronous plugin interception
+  -> category identity transformation
+  -> native Moodle restore
+  -> reference reconciliation
+  -> independence validation
+
+4.1 Interface
+
+An output hook loads a small early JavaScript script only on
+`/backup/import.php`. The script adds the copy option to the native interface
+and submits the selected mode at every import step.
+
+Early loading is a deliberate exception to Moodle's modular pattern. In Moodle
+5.1.1, modules written in ESM under `amd/src` are compiled to AMD and started
+by `js_call_amd` in the footer. This initialization happens too late to prevent
+the option from appearing after the rest of the form. The decision is detailed
+in `docs/early-frontend-loading-decision.md` and should be reassessed when
+Moodle 5.1 compatibility is no longer required or when core provides a public
+API for starting modules in the header.
+
+For users without the `local/courseqbankcopy:choosereusemode` capability, copy
+mode remains selected and locked. For authorised users, the reuse choice also
+depends on the plugin's administrative setting.
+
+When copy mode is active, JavaScript keeps the qbank modules selected in the
+scheme configuration.
+
+4.2 Interception before restore
+
+After the temporary backup finishes, Moodle dispatches the
+`course_backup_created` event. This event is synchronous: the import process
+waits for the observer to finish before creating and running the restore
+controller.
+
+The plugin observer filters only `MODE_IMPORT` operations in Moodle's native
+format. It then:
+
+- confirms the source and destination courses;
+- confirms that the requested mode is `copy`;
+- verifies that all qbank modules from the source course were included;
+- creates a unique operation identifier;
+- atomically transforms category stamps in the temporary `questions.xml`.
+
+Moodle uses the stamp to identify an existing category. When it receives new
+stamps, native preprocessing stops mapping those categories to the previous
+bank and creates new categories, entries, versions, and questions.
+
+The transformation uses streaming and does not load the entire `questions.xml`
+into memory. This matters for large banks.
+
+4.3 Preserving mappings
+
+During restore, Moodle keeps old and new ID pairs in `backup_ids_temp`. This
+temporary table is removed before the `course_restored` event.
+
+To preserve the required pairs, the plugin uses the official local plugin
+integration with the Backup/Restore API. Small markers with no personal content
+are added below each module and question in the package.
+
+While restore processes these markers, the plugin records:
+
+- source module -> imported module;
+- source category -> copied category;
+- source bank entry -> new bank entry.
+
+These data are stored temporarily in the `local_courseqbankcopy_ops` and
+`local_courseqbankcopy_map` tables.
+
+4.4 Reconciliation after restore
+
+During the `course_restored` event, the plugin knows the imported modules and
+copied banks. It updates only references belonging to the modules just
+imported.
+
+Two groups are handled:
+
+- `question_references`: fixed questions added to quizzes;
+- `question_set_references`: random questions based on categories and filters.
+
+Fixed references use the new `questionbankentryid`. Random references use the
+new category and bank context.
+
+4.5 Final validation
+
+Before considering the operation complete, the plugin checks:
+
+- whether any imported module still points to an entry in the source bank;
+- whether every expected category received a destination;
+- whether copied categories belong to the destination course context.
+
+If preparation fails before restore, the import is interrupted. If final
+reconciliation fails, the operation is marked as failed and the user receives a
+message directing them to administrative analysis. Because the final event
+occurs after the course has been saved, a failure at this stage does not
+automatically roll back the entire import.
+
+
+5. COPIED DATA SCOPE
+
+The native Moodle restore continues to perform the actual creation. This avoids
+manually implementing tables specific to each question type.
+
+The independence contract includes:
+
+- question bank modules;
+- categories and subcategories;
+- question bank entries;
+- question versions;
+- main question data;
+- answers, choices, and type-specific data;
+- embedded files;
+- fixed question references;
+- random question references by category.
+
+To guarantee the complete bank, all qbank modules from the source course are
+required in the package. If one is missing, the plugin stops preparation instead
+of silently producing a partial copy.
+
+
+6. IMPACT OF MOODLE UPDATES
+
+A Moodle update does not overwrite plugin files. Manual changes to
+`restore_stepslib.php`, `restore_dbops.class.php`, `import.php`, or
+`backup_root_task.class.php` do not need to be reapplied.
+
+However, the solution transforms a temporary file from Moodle's internal backup
+format and follows question bank reference structures. A new major Moodle
+version therefore still requires compatibility testing. The plugin should
+safely block versions outside the declared range instead of silently continuing
+with an unknown format.
+
+The experimental patch used in the first proof of concept must be removed from
+the environment before validating this architecture.
+
+
+7. RISKS AND CONTROLS
+
+Risk: change in the `questions.xml` format.
+Control: automated tests, a supported-version range, and safe interruption when
+the manifest or XML is not recognised.
+
+Risk: a qbank is not selected by the user.
+Control: automatic interface selection and mandatory manifest validation before
+restore.
+
+Risk: simultaneous imports.
+Control: each operation uses its own backup ID, restore ID, and random token.
+Maps are unique by operation, type, and source ID.
+
+Risk: growth of auxiliary tables.
+Control: a daily scheduled task removes completed or failed operations after 30
+days.
+
+Risk: a third-party question type has custom backup behavior.
+Control: native restore remains responsible for creation, but every installed
+type should participate in acceptance testing.
+
+Risk: an error occurs after restore has saved the data.
+Control: a reconciliation transaction, failed status, explicit message, and a
+rule that an import is not considered accepted without final validation.
+
+
+8. ACCEPTANCE CRITERIA
+
+The solution is ready for production when:
+
+1. editing a question in the old course does not change the copy in the new
+   course;
+2. editing a question in the new course does not change the source;
+3. deleting the old course does not break the new bank or quizzes;
+4. fixed questions use the new bank's `questionbankentryid`;
+5. random questions use the new bank's category and context;
+6. categories, subcategories, versions, and files are preserved;
+7. the complete bank is copied even when questions are not used in quizzes;
+8. reuse mode continues to work only for authorised users;
+9. concurrent imports do not mix mappings;
+10. Moodle 5.1.1 and 5.2.1 pass the same test matrix.
+
+
+9. EXTENSION POINTS AND REFERENCES
+
+Moodle 5.2 Hooks API:
+https://moodledev.io/docs/5.2/apis/core/hooks
+
+Moodle 5.2 Backup API:
+https://moodledev.io/docs/5.2/apis/subsystems/backup
+
+Event created at the end of backup:
+public/backup/util/plan/backup_plan.class.php
+
+Native decision between mapping and creating banks or categories:
+public/backup/util/dbops/restore_dbops.class.php
+
+Native handling of question references:
+public/backup/moodle2/restore_stepslib.php
+
+
+10. CONCLUSION
+
+The architecture eliminates the need to maintain hardcoded core changes while
+preserving the user experience. The plugin does not replace Moodle classes. It
+uses the native backup and restore cycle, transforms the temporary package
+before restore, preserves the required mappings, and fixes references at the
+end.
+
+This is a plugin-only solution, but it does not mean zero maintenance:
+compatibility with the temporary format and reference structures must be
+validated for each new Moodle major version.

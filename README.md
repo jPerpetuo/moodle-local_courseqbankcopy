@@ -1,10 +1,10 @@
-# Independent question bank copy
+# Question Bank Copy for Course Import
 
 Moodle component: `local_courseqbankcopy`
 
 Current stable release: `1.1.0`
 
-Independent question bank copy is a local Moodle plugin that changes the native
+Question Bank Copy for Course Import is a local Moodle plugin that changes the native
 `Course > More > Course reuse > Import` workflow so question banks can be copied
 into the destination course instead of being reused from the source course.
 
@@ -59,13 +59,13 @@ directory introduced by Moodle's restructured codebase.
 
 ### Install from the Moodle Plugins directory
 
-This method will be available after the plugin has been approved and published
-in the Moodle Plugins directory.
+This method is available from the plugin's public Moodle Marketplace listing:
+<https://marketplace.moodle.com/plugins/4053>.
 
 1. Sign in to Moodle as a site administrator.
 2. Open `Site administration > Plugins > Install plugins`.
 3. Select **Install plugins from the Moodle plugins directory**.
-4. Find **Independent question bank copy** and select **Install**.
+4. Find **Question Bank Copy for Course Import** and select **Install**.
 5. Review Moodle's validation results and complete the installation.
 
 This method requires the Moodle server to allow web-based plugin installation
@@ -91,9 +91,9 @@ version-controlled deployment process. From the `local` directory inside
 stable release tag:
 
 ```text
-git clone https://github.com/jPerpetuo/local_courseqbankcopy.git courseqbankcopy
+git clone https://github.com/jPerpetuo/moodle-local_courseqbankcopy.git courseqbankcopy
 cd courseqbankcopy
-git checkout v1.0.0
+git checkout v1.1.0
 ```
 
 For production deployments, use a tagged release instead of the development
@@ -157,7 +157,7 @@ Independent copy mode is enabled by default.
 Open:
 
 ```text
-Site administration > Plugins > Local plugins > Independent question bank copy
+Site administration > Plugins > Local plugins > Question Bank Copy for Course Import
 ```
 
 Enable **Allow authorised users to choose reuse mode** if selected users should
@@ -248,7 +248,7 @@ The plugin integrates with Moodle through supported extension points:
 The import option is initialised by an early JavaScript file to prevent the
 field from appearing after the native form has already rendered. The technical
 decision and its maintenance criteria are documented in
-`docs/decisao-frontend-carregamento-antecipado.md`.
+`docs/early-frontend-loading-decision.md`.
 
 ## Limitations
 
@@ -279,7 +279,7 @@ PHPUnit, and selected Behat scenarios.
 ## Support and releases
 
 - Report reproducible problems in the
-  [GitHub issue tracker](https://github.com/jPerpetuo/local_courseqbankcopy/issues).
+  [GitHub issue tracker](https://github.com/jPerpetuo/moodle-local_courseqbankcopy/issues).
 - See [CHANGES.md](CHANGES.md) for release notes.
 - Marketplace-ready descriptive text is maintained in
   [docs/marketplace-listing.md](docs/marketplace-listing.md).

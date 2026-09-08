@@ -1,8 +1,8 @@
-# Moodle Plugins directory listing
+# Moodle Marketplace listing
 
 ## Plugin name
 
-Independent question bank copy
+Question Bank Copy for Course Import
 
 ## Component
 
@@ -15,7 +15,7 @@ repoints fixed and random quiz questions to the destination course.
 
 ## Full description
 
-Independent question bank copy changes Moodle's native course reuse import so
+Question Bank Copy for Course Import changes Moodle's native course reuse import so
 question banks can be copied into the destination course instead of remaining
 shared with the source course.
 
@@ -42,11 +42,11 @@ categories, main questions, internal Cloze subquestions, and operation metadata.
 - Capability-controlled reuse mode.
 - Read-only technical diagnostics.
 - No Moodle core modifications.
-- Automated testing against Moodle 5.1 and 5.2.
+- Automated testing against Moodle 5.0, 5.1, and 5.2.
 
 ## Requirements
 
-- Moodle 5.1.x or 5.2.x.
+- Moodle 5.0.x, 5.1.x, or 5.2.x.
 - A PHP and database version supported by the installed Moodle release.
 - Moodle cron configured and running regularly.
 
@@ -64,20 +64,21 @@ mappings. It implements Moodle's Privacy API as a null provider.
 
 ## Support and source
 
-- Source code: https://github.com/jPerpetuo/local_courseqbankcopy
-- Bug tracker: https://github.com/jPerpetuo/local_courseqbankcopy/issues
-- Release notes: https://github.com/jPerpetuo/local_courseqbankcopy/blob/main/CHANGES.md
+- Marketplace page: https://marketplace.moodle.com/plugins/4053
+- Source code: https://github.com/jPerpetuo/moodle-local_courseqbankcopy
+- Bug tracker: https://github.com/jPerpetuo/moodle-local_courseqbankcopy/issues
+- Release notes: https://github.com/jPerpetuo/moodle-local_courseqbankcopy/blob/main/CHANGES.md
 
 ## Suggested tags
 
 `question bank`, `course import`, `quiz`, `course reuse`, `backup`, `restore`
 
-## Version 1.0.0 release notes
+## Version 1.1.0 release notes
 
-First stable release. It provides complete independent question bank copies,
-fixed and random quiz reference reconciliation, administrative defaults,
-diagnostics, scheduled metadata cleanup, and automated compatibility checks for
-Moodle 5.1 and 5.2.
+Expands the declared compatibility range to Moodle 5.0, 5.1, and 5.2, adds
+automated coverage for Moodle 5.0, and keeps complete independent question bank
+copies, fixed and random quiz reference reconciliation, administrative defaults,
+diagnostics, and scheduled metadata cleanup.
 
 ## Screenshots
 
@@ -86,6 +87,4 @@ Moodle 5.1 and 5.2.
 2. **Administrative diagnostics** — Should show the summary counts and the
    fixed/random reference table from a sanitised test course.
 
-The first screenshot is stored in `docs/screenshots/`. Capture the second from
-the final Moodle 5.2.1 validation environment after replacing institutional and
-course-identifying data with test values.
+The screenshots are stored in `docs/screenshots/` and use sanitised test data.
