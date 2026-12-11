@@ -93,7 +93,7 @@ stable release tag:
 ```text
 git clone https://github.com/jPerpetuo/moodle-local_courseqbankcopy.git courseqbankcopy
 cd courseqbankcopy
-git checkout v1.1.0
+git checkout v1.1.1
 ```
 
 For production deployments, use a tagged release instead of the development
