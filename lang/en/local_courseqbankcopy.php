@@ -21,6 +21,7 @@
  * @copyright  2026 jPerpetuo <joao.ariel@crearenet.com.br>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 $string['allowreuseselection'] = 'Allow authorised users to choose reuse mode';
 $string['allowreuseselection_desc'] = 'Users with the local/courseqbankcopy:choosereusemode capability may select reuse mode during import.';
 $string['backupmanifestinvalid'] = 'The temporary import manifest does not contain valid XML.';

@@ -5,6 +5,29 @@ All notable changes to this plugin are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses semantic versioning for public releases.
 
+## [1.1.1] - 2026-12-11
+
+### Changed
+
+- Expanded the declared compatibility range to Moodle 5.0 through 5.3.
+- Added Moodle 5.3.0 and the current Moodle 5.3 stable branch to the automated
+  test matrix, using MySQL 8.4 and MariaDB 11.4.
+- Updated the compatibility and testing documentation.
+
+### Compatibility
+
+- Moodle 5.0.x.
+- Moodle 5.1.x.
+- Moodle 5.2.x.
+- Moodle 5.3.x.
+
+### Validation
+
+- Automated Moodle Plugin CI passed on Moodle 5.3.0 with MySQL 8.4 and on the
+  current Moodle 5.3 stable branch with MariaDB 11.4.
+- Manual usability testing was completed on a Moodle 5.3 site with no reported
+  usability issues.
+
 ## [1.1.0] - 2026-08-19
 
 ### Changed
@@ -61,5 +84,6 @@ and the project uses semantic versioning for public releases.
 - Sites using third-party question types should include those types in local
   acceptance testing.
 
+[1.1.1]: https://github.com/jPerpetuo/moodle-local_courseqbankcopy/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/jPerpetuo/moodle-local_courseqbankcopy/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/jPerpetuo/moodle-local_courseqbankcopy/releases/tag/v1.0.0

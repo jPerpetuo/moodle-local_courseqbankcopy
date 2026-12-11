@@ -2,7 +2,7 @@
 
 Moodle component: `local_courseqbankcopy`
 
-Current stable release: `1.1.0`
+Current stable release: `1.1.1`
 
 Question Bank Copy for Course Import is a local Moodle plugin that changes the native
 `Course > More > Course reuse > Import` workflow so question banks can be copied
@@ -34,13 +34,13 @@ core files.
 
 ## Requirements and compatibility
 
-- Moodle 5.0.x, 5.1.x, or 5.2.x.
+- Moodle 5.0.x, 5.1.x, 5.2.x, or 5.3.x.
 - A PHP version supported by the installed Moodle release.
 - Moodle cron configured and running regularly.
 - No additional Moodle plugins or external services are required.
 
-The automated test matrix covers Moodle 5.0, 5.1, and 5.2 with MySQL,
-MariaDB, and PostgreSQL.
+The automated test matrix covers Moodle 5.0 through 5.3 with MySQL,
+MariaDB, and PostgreSQL. Moodle 5.3 is tested with MySQL 8.4 and MariaDB 11.4.
 Compatibility with additional question type plugins should be validated before
 institution-wide deployment.
 
@@ -260,9 +260,8 @@ decision and its maintenance criteria are documented in
   and database and file storage usage.
 - The administrative diagnostic report is read-only and does not repair
   external or invalid references.
-- The early import-page integration depends on the Moodle 5.0, 5.1, and 5.2
-  import form structure and must be reviewed before declaring support for a
-  new major Moodle version.
+- The early import-page integration has been tested through Moodle 5.3. It must
+  be reviewed again before declaring support for a newer major Moodle version.
 - Additional third-party question types may require specific compatibility
   testing.
 
@@ -274,7 +273,8 @@ the native course import flow with fixed and random quiz questions.
 
 GitHub Actions runs Moodle Plugin CI checks, including PHP lint, Moodle coding
 style, PHPDoc, plugin validation, upgrade savepoints, JavaScript and CSS checks,
-PHPUnit, and selected Behat scenarios.
+PHPUnit, and selected Behat scenarios. Manual usability testing on Moodle 5.3
+was completed with no usability issues reported.
 
 ## Support and releases
 

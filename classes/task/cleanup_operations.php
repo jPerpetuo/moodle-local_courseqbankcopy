@@ -21,6 +21,7 @@
  * @copyright  2026 jPerpetuo <joao.ariel@crearenet.com.br>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace local_courseqbankcopy\task;
 
 use local_courseqbankcopy\local\operation_repository;

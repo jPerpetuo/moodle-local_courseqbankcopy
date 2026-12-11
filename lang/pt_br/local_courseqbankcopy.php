@@ -21,6 +21,7 @@
  * @copyright  2026 jPerpetuo <joao.ariel@crearenet.com.br>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 $string['allowreuseselection'] = 'Permitir que usuários autorizados escolham o modo de reutilização';
 $string['allowreuseselection_desc'] = 'Usuários com a capability local/courseqbankcopy:choosereusemode poderão selecionar a reutilização durante a importação.';
 $string['backupmanifestinvalid'] = 'O manifesto temporário da importação não contém um XML válido.';

@@ -21,6 +21,7 @@
  * @copyright  2026 jPerpetuo <joao.ariel@crearenet.com.br>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 use local_courseqbankcopy\local\operation_repository;
 use local_courseqbankcopy\local\runtime_registry;
 
